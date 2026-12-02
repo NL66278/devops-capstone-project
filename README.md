@@ -1,7 +1,7 @@
 # DevOps Capstone Template
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-green.svg)](https://shields.io/)
 
 This repository contains the starter code for the project in [**IBM-CD0285EN-SkillsNetwork DevOps Capstone Project**](https://www.coursera.org/learn/devops-capstone-project?specialization=devops-and-software-engineering) which is part of the [**IBM DevOps and Software Engineering Professional Certificate**](https://www.coursera.org/professional-certificates/devops-and-software-engineering)
 
@@ -13,29 +13,38 @@ Do Not fork this code! It is meant to be used by pressing the  <span style=color
 
 ## Development Environment
 
-These labs are designed to be executed in the IBM Developer Skills Network Cloud IDE with OpenShift. Please use the links provided in the Coursera Capstone project to access the lab environment.
+These labs were designed to be executed in the IBM Developer Skills Network Cloud IDE with OpenShift, but this copy has been adapted to run locally on a laptop with **Python 3.13** and **Docker**.
 
-Once you are in the lab environment, you can initialize it with `bin/setup.sh` by sourcing it. (*Note: DO NOT run this program as a bash script. It sets environment variable and so must be sourced*):
+### Prerequisites
+
+- Python 3.13 (Debian/Ubuntu: `sudo apt-get install -y python3.13 python3.13-venv`)
+- Docker
+
+### Setup
+
+Initialize the environment with `bin/setup.sh` by sourcing it. (*Note: DO NOT run this program as a bash script. It sets environment variables and so must be sourced*):
 
 ```bash
 source bin/setup.sh
 ```
 
-This will install Python 3.9, make it the default, modify the bash prompt, create a Python virtual environment and activate it.
+This checks for Python 3.13, creates a Python virtual environment at `~/venv` and activates it, installs the dependencies from `requirements.txt`, and creates a `.env` file from `.env.example`.
 
-After sourcing it you prompt should look like this:
+After sourcing it your prompt should look like this:
 
 ```bash
-(venv) theia:project$
+(venv) openeyedev@laptop:~/devops-capstone-project$
 ```
+
+The database connection is configured through the `DATABASE_URI` environment variable in the `.env` file (gitignored; see `.env.example`). The Makefile loads `.env` for every target and the Flask CLI loads it automatically, so no manual exports are needed.
 
 ## Useful commands
 
 Under normal circumstances you should not have to run these commands. They are performed automatically at setup but may be useful when things go wrong:
 
-### Activate the Python 3.9 virtual environment
+### Activate the Python 3.13 virtual environment
 
-You can activate the Python 3.9 environment with:
+You can activate the Python 3.13 environment with:
 
 ```bash
 source ~/venv/bin/activate
@@ -43,21 +52,35 @@ source ~/venv/bin/activate
 
 ### Installing Python dependencies
 
-These dependencies are installed as part of the setup process but should you need to install them again, first make sure that the Python 3.9 virtual environment is activated and then use the `make install` command:
+These dependencies are installed as part of the setup process but should you need to install them again, first make sure that the Python 3.13 virtual environment is activated and then use the `make install` command:
 
 ```bash
 make install
 ```
 
+### Running the tests
+
+```bash
+make tests
+```
+
+### Starting the service
+
+```bash
+make run
+```
+
+then browse to <http://localhost:8000> (or use `http http://localhost:8000/health`). Alternatively use the Flask CLI: `flask run`.
+
 ### Starting the Postgres Docker container
 
-The labs use Postgres running in a Docker container. If for some reason the service is not available you can start it with:
+The labs use Postgres running in a Docker container. Start it with:
 
 ```bash
 make db
 ```
 
-You can use the `docker ps` command to make sure that postgres is up and running.
+This starts a container named `devops-capstone-postgres` published on port **5433** (not the default 5432) so it does not clash with any other Postgres instance on your machine. The matching `DATABASE_URI` is `postgresql://postgres:postgres@localhost:5433/postgres` in `.env`. You can use the `docker ps` command to make sure that postgres is up and running.
 
 ## Project layout
 

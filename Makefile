@@ -1,5 +1,10 @@
 .PHONY: all help install venv run
 
+# Load the local .env file (if present) so DATABASE_URI and PORT are
+# available to every make target, e.g. `make tests` and `make run`
+-include .env
+export
+
 help: ## Display this help
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-\\.]+:.*?##/ { printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 
@@ -35,9 +40,14 @@ push: ## Push image to K3d registry
 	docker tag accounts:1.0 localhost:32000/accounts:1.0
 	docker push localhost:32000/accounts:1.0
 
-venv: ## Create a Python virtual environment
-	$(info Creating Python 3 virtual environment...)
-	python3 -m venv ~/venv
+venv: ## Create a Python 3.13 virtual environment
+	$(info Creating Python 3.13 virtual environment...)
+	python3.13 -m venv ~/venv
+
+.PHONY: db
+db: ## Start the lab Postgres in Docker (own container name and port 5433, to avoid clashes)
+	$(info Starting Postgres for the capstone lab in a Docker container...)
+	docker start devops-capstone-postgres 2>/dev/null || docker run --name devops-capstone-postgres -e POSTGRES_PASSWORD=postgres -p 5433:5432 -d postgres:18-alpine
 
 install: ## Install Python dependencies
 	$(info Installing dependencies...)
@@ -57,16 +67,3 @@ tests: ## Run the unit tests
 run: ## Run the service
 	$(info Starting service...)
 	honcho start
-
-dbrm: ## Stop and remove PostgreSQL in Docker
-	$(info Stopping and removing PostgreSQL...)
-	docker stop postgres
-	docker rm postgres
-
-db: ## Run PostgreSQL in Docker
-	$(info Running PostgreSQL...)
-	docker run -d --name postgresql \
-		-p 5432:5432 \
-		-e POSTGRES_PASSWORD=postgres \
-		-v postgresql:/var/lib/postgresql/data \
-		postgres:alpine
