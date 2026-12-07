@@ -42,11 +42,12 @@ if [ ! -f .env ]; then
 fi
 
 # 5. Activate the virtual environment automatically in future shells (idempotent)
-if ! grep -q "source ~/venv/bin/activate" ~/.bashrc 2>/dev/null; then
-    echo "" >> ~/.bashrc
-    echo "# DevOps Capstone Project additions" >> ~/.bashrc
-    echo "source ~/venv/bin/activate" >> ~/.bashrc
-fi
+# 2026-12-07 Actually do not mess with my environment.
+# if ! grep -q "source ~/venv/bin/activate" ~/.bashrc 2>/dev/null; then
+#     echo "" >> ~/.bashrc
+#     echo "# DevOps Capstone Project additions" >> ~/.bashrc
+#     echo "source ~/venv/bin/activate" >> ~/.bashrc
+# fi
 
 echo "****************************************"
 echo " Capstone Environment Setup Complete"
