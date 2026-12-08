@@ -4,7 +4,9 @@ SQLAlchemy==1.4.46
 
 # Build dependencies
 Flask==2.1.2
+Flask-Cors==6.0.5
 Flask-SQLAlchemy==2.5.1
+Flask-Talisman==1.1.0
 psycopg2-binary==2.9.13
 python-dotenv==0.20.0
 
