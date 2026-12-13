@@ -1,3 +1,6 @@
+# All pins below must install and run on BOTH Python 3.9 and Python 3.13
+# (check `requires_python` on PyPI before bumping anything).
+
 # Pin dependancies that might cause breakage
 Werkzeug==2.1.2
 SQLAlchemy==1.4.46
@@ -7,7 +10,8 @@ Flask==2.1.2
 Flask-Cors==6.0.5
 Flask-SQLAlchemy==2.5.1
 Flask-Talisman==1.1.0
-psycopg2-binary==2.9.13
+# 2.9.10 is the first psycopg2-binary with Python 3.13 wheels and still supports 3.9
+psycopg2-binary==2.9.10
 python-dotenv==0.20.0
 
 # Runtime dependencies
@@ -16,10 +20,11 @@ gunicorn==23.0.0
 honcho==2.0.0
 
 # Code quality
-# (bumped for Python 3.13 compatibility)
+# (bumped for Python 3.13 compatibility; black pinned to 25.11.0, the last
+#  release that still supports Python 3.9 - it also runs on 3.13)
 pylint==3.3.9
 flake8==7.3.0
-black==25.12.0
+black==25.11.0
 
 # Testing dependencies
 pynose==1.5.5
