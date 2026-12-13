@@ -44,10 +44,14 @@ venv: ## Create a Python 3.13 virtual environment
 	$(info Creating Python 3.13 virtual environment...)
 	python3.13 -m venv ~/venv
 
+# Postgres image for `make db`: postgres:18-alpine when available (cached locally
+# or in the registry), otherwise the original postgres:alpine
+POSTGRES_IMAGE = $(shell if docker image inspect postgres:18-alpine >/dev/null 2>&1 || docker manifest inspect postgres:18-alpine >/dev/null 2>&1; then echo postgres:18-alpine; else echo postgres:alpine; fi)
+
 .PHONY: db
-db: ## Start the lab Postgres in Docker (port 5433 locally; original port 5432 setup when postgres:18-alpine is unavailable, e.g. in the course environment)
-	$(info Starting Postgres for the capstone lab in a Docker container...)
-	docker start devops-capstone-postgres 2>/dev/null || if docker image inspect postgres:18-alpine >/dev/null 2>&1 || docker manifest inspect postgres:18-alpine >/dev/null 2>&1; then docker run --name devops-capstone-postgres -e POSTGRES_PASSWORD=postgres -p 5433:5432 -d postgres:18-alpine; else echo "postgres:18-alpine is not available - using the original postgres:alpine setup on port 5432"; docker start postgresql 2>/dev/null || docker run -d --name postgresql -p 5432:5432 -e POSTGRES_PASSWORD=postgres -v postgresql:/var/lib/postgresql/data postgres:alpine; fi
+db: ## Start the lab Postgres in Docker on host port 5433 (named postgresql when that name is free, e.g. in the course env, so `docker run --link postgresql` works)
+	$(info Starting Postgres for the capstone lab in a Docker container, image $(POSTGRES_IMAGE), host port 5433...)
+	if docker start postgresql 2>/dev/null; then if ! docker port postgresql 5432/tcp 2>/dev/null | grep -q ':5433'; then docker start devops-capstone-postgres 2>/dev/null || docker run --name devops-capstone-postgres -e POSTGRES_PASSWORD=postgres -p 5433:5432 -d $(POSTGRES_IMAGE); fi; else docker run --name postgresql -e POSTGRES_PASSWORD=postgres -p 5433:5432 -d $(POSTGRES_IMAGE); fi
 
 install: ## Install Python dependencies
 	$(info Installing dependencies...)

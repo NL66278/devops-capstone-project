@@ -82,9 +82,9 @@ The labs use Postgres running in a Docker container. Start it with:
 make db
 ```
 
-This starts a container named `devops-capstone-postgres` published on port **5433** (not the default 5432) so it does not clash with any other Postgres instance on your machine. The matching `DATABASE_URI` is `postgresql://postgres:postgres@localhost:5433/postgres` in `.env`. You can use the `docker ps` command to make sure that postgres is up and running.
+This starts Postgres in a Docker container published on host port **5433** (not the default 5432) so it does not clash with any other Postgres instance on your machine. The matching `DATABASE_URI` is `postgresql://postgres:postgres@localhost:5433/postgres` in `.env`. The image is `postgres:18-alpine` when available, otherwise the original `postgres:alpine`. You can use the `docker ps` command to make sure that postgres is up and running.
 
-If the `postgres:18-alpine` image is not available (e.g. in the course environment), `make db` falls back to the original setup: a container named `postgresql` with `postgres:alpine` published on port **5432** (the default `DATABASE_URI` used when no `.env` is present).
+The container is named `postgresql` when that name is free (e.g. in the course environment), so the course lab command `docker run --link postgresql -p 8080:8080 -e DATABASE_URI=postgresql://postgres:postgres@postgresql:5432/postgres accounts` works — the `--link` only needs the container *name*, the app reaches it on the internal port 5432. When the name `postgresql` is already taken (your laptop, where an existing container sits on port 5432), `make db` uses the name `devops-capstone-postgres` on port 5433 instead and also starts the existing `postgresql` container. Always run `make db` before that lab command: `--link postgresql` fails with "No such container: postgresql" if the container does not exist yet.
 
 ## Project layout
 
