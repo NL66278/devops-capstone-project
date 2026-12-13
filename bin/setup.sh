@@ -1,6 +1,6 @@
 #!/bin/bash
 # Setup script for running the DevOps Capstone lab locally on your laptop
-# with Python 3.13 and Docker.
+# with Python 3.13 (or Python 3.9 as a fallback) and Docker.
 #
 # IMPORTANT: this script must be SOURCED (it activates the virtual environment):
 #   source bin/setup.sh
@@ -12,26 +12,31 @@ echo "****************************************"
 # Always run from the repository root, no matter where this was sourced from
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 
-# 1. Check for Python 3.13
-if ! command -v python3.13 >/dev/null 2>&1; then
-    echo "ERROR: python3.13 was not found on this machine."
-    echo "Install it first, e.g. on Debian/Ubuntu:"
-    echo "  sudo apt-get install -y python3.13 python3.13-venv"
+# 1. Check for Python 3.13, fall back to Python 3.9 if it is not available
+if command -v python3.13 >/dev/null 2>&1; then
+    PYTHON=python3.13
+elif command -v python3.9 >/dev/null 2>&1; then
+    PYTHON=python3.9
+else
+    echo "ERROR: neither python3.13 nor python3.9 was found on this machine."
+    echo "Install one of them first, e.g. on Debian/Ubuntu:"
+    echo "  sudo apt-get install -y python3.13 python3.13-venv   # or"
+    echo "  sudo apt-get install -y python3.9 python3.9-venv"
     return 1 2>/dev/null || exit 1
 fi
 echo "Checking the Python version..."
-python3.13 --version
+"$PYTHON" --version
 
-# 2. Create the Python 3.13 virtual environment if it does not exist yet
+# 2. Create the virtual environment if it does not exist yet
 if [ ! -d ~/venv ]; then
-    echo "Creating a Python 3.13 virtual environment at ~/venv"
-    python3.13 -m venv ~/venv
+    echo "Creating a virtual environment with $PYTHON at ~/venv"
+    "$PYTHON" -m venv ~/venv
 fi
 source ~/venv/bin/activate
 
 # 3. Install the Python dependencies
 echo "Installing Python dependencies..."
-python3.13 -m pip install --upgrade pip wheel
+python -m pip install --upgrade pip wheel
 pip install -r requirements.txt
 
 # 4. Local environment file with DATABASE_URI (loaded by the Makefile,
