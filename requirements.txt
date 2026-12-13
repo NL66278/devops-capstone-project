@@ -1,5 +1,6 @@
-# All pins below must install and run on BOTH Python 3.9 and Python 3.13
-# (check `requires_python` on PyPI before bumping anything).
+# All pins below must install and run on Python 3.9 up to 3.13 (the versions
+# used locally and in the course environment; check `requires_python` on PyPI
+# before bumping anything).
 
 # Pin dependancies that might cause breakage
 Werkzeug==2.1.2
@@ -21,7 +22,7 @@ honcho==2.0.0
 
 # Code quality
 # (bumped for Python 3.13 compatibility; black pinned to 25.11.0, the last
-#  release that still supports Python 3.9 - it also runs on 3.13)
+#  release that still supports Python 3.9 - it runs on 3.9 through 3.13)
 pylint==3.3.9
 flake8==7.3.0
 black==25.11.0

@@ -3,7 +3,7 @@
 ![Build Status](https://github.com/NL66278/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Python 3.9 | 3.13](https://img.shields.io/badge/Python-3.9%20%7C%203.13-green.svg)](https://shields.io/)
+[![Python 3.9-3.13](https://img.shields.io/badge/Python-3.9--3.13-green.svg)](https://shields.io/)
 
 This repository contains the starter code for the project in [**IBM-CD0285EN-SkillsNetwork DevOps Capstone Project**](https://www.coursera.org/learn/devops-capstone-project?specialization=devops-and-software-engineering) which is part of the [**IBM DevOps and Software Engineering Professional Certificate**](https://www.coursera.org/professional-certificates/devops-and-software-engineering)
 
@@ -15,11 +15,11 @@ Do Not fork this code! It is meant to be used by pressing the  <span style=color
 
 ## Development Environment
 
-These labs were designed to be executed in the IBM Developer Skills Network Cloud IDE with OpenShift, but this copy has been adapted to run locally on a laptop with **Python 3.9 or 3.13** and **Docker**.
+These labs were designed to be executed in the IBM Developer Skills Network Cloud IDE with OpenShift, but this copy has been adapted to run locally on a laptop with **Python 3.13** (or the system `python3`, e.g. 3.10 in the course environment) and **Docker**.
 
 ### Prerequisites
 
-- Python 3.13 **or** Python 3.9 (Debian/Ubuntu: `sudo apt-get install -y python3.13 python3.13-venv` or `sudo apt-get install -y python3.9 python3.9-venv`)
+- Python: `python3.13` if available, otherwise the system `python3` (3.9–3.13). On Debian/Ubuntu locally: `sudo apt-get install -y python3.13 python3.13-venv`
 - Docker
 
 ### Setup
@@ -30,7 +30,7 @@ Initialize the environment with `bin/setup.sh` by sourcing it. (*Note: DO NOT ru
 source bin/setup.sh
 ```
 
-This checks for Python 3.13 and falls back to Python 3.9 if 3.13 is not available, creates a Python virtual environment at `~/venv` and activates it, installs the dependencies from `requirements.txt`, and creates a `.env` file from `.env.example`.
+This uses Python 3.13 when available and otherwise the system `python3` (it prints the version it found, e.g. 3.10 in the course environment), creates a Python virtual environment at `~/venv` and activates it, installs the dependencies from `requirements.txt`, and creates a `.env` file from `.env.example`.
 
 After sourcing it your prompt should look like this:
 
@@ -46,7 +46,7 @@ Under normal circumstances you should not have to run these commands. They are p
 
 ### Activate the virtual environment
 
-You can activate the Python environment (3.13 or 3.9, whichever was detected during setup) with:
+You can activate the Python environment (3.13, or the system `python3` version, whichever was used during setup) with:
 
 ```bash
 source ~/venv/bin/activate

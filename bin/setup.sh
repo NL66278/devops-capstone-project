@@ -1,6 +1,7 @@
 #!/bin/bash
 # Setup script for running the DevOps Capstone lab locally on your laptop
-# with Python 3.13 (or Python 3.9 as a fallback) and Docker.
+# with Python 3.13, or with the system python3 (e.g. 3.9/3.10) as a fallback,
+# e.g. in the course environment, plus Docker.
 #
 # IMPORTANT: this script must be SOURCED (it activates the virtual environment):
 #   source bin/setup.sh
@@ -12,16 +13,23 @@ echo "****************************************"
 # Always run from the repository root, no matter where this was sourced from
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 
-# 1. Check for Python 3.13, fall back to Python 3.9 if it is not available
+# Warn when executed with "bash bin/setup.sh" instead of being sourced:
+# the virtual environment activation would be lost when the script exits
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+    echo "WARNING: use 'source bin/setup.sh', not 'bash bin/setup.sh',"
+    echo "         otherwise the virtual environment will not stay active."
+fi
+
+# 1. Use Python 3.13 when it is available; otherwise use the system python3
+#    and just report its version (e.g. 3.10 in the course environment)
 if command -v python3.13 >/dev/null 2>&1; then
     PYTHON=python3.13
-elif command -v python3.9 >/dev/null 2>&1; then
-    PYTHON=python3.9
+elif command -v python3 >/dev/null 2>&1; then
+    PYTHON=python3
 else
-    echo "ERROR: neither python3.13 nor python3.9 was found on this machine."
-    echo "Install one of them first, e.g. on Debian/Ubuntu:"
-    echo "  sudo apt-get install -y python3.13 python3.13-venv   # or"
-    echo "  sudo apt-get install -y python3.9 python3.9-venv"
+    echo "ERROR: neither python3.13 nor python3 was found on this machine."
+    echo "Install Python first, e.g. on Debian/Ubuntu:"
+    echo "  sudo apt-get install -y python3.13 python3.13-venv"
     return 1 2>/dev/null || exit 1
 fi
 echo "Checking the Python version..."
@@ -36,7 +44,7 @@ source ~/venv/bin/activate
 
 # 3. Install the Python dependencies
 echo "Installing Python dependencies..."
-python -m pip install --upgrade pip wheel
+python3 -m pip install --upgrade pip wheel
 pip install -r requirements.txt
 
 # 4. Local environment file with DATABASE_URI (loaded by the Makefile,
