@@ -84,7 +84,7 @@ make db
 
 This starts a container named `devops-capstone-postgres` published on port **5433** (not the default 5432) so it does not clash with any other Postgres instance on your machine. The matching `DATABASE_URI` is `postgresql://postgres:postgres@localhost:5433/postgres` in `.env`. You can use the `docker ps` command to make sure that postgres is up and running.
 
-If the `postgres:18-alpine` image is not available (e.g. in the course environment), `make db` falls back to the original setup: a container named `postgresql` with `postgres:alpine` published on port **5432** (the default `DATABASE_URI` used when no `.env` is present).
+If the `postgres:18-alpine` image is not available (e.g. in the course environment), `make db` falls back to the original setup: a container named `postgresql` with `postgres:alpine` published on port **5432** (the default `DATABASE_URI` used when no `.env` is present). Always run `make db` first: the lab command `docker run --link postgresql ... accounts` fails with "No such container: postgresql" if that container does not exist yet.
 
 ## Project layout
 
