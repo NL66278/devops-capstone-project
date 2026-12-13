@@ -36,7 +36,7 @@ source ~/venv/bin/activate
 
 # 3. Install the Python dependencies
 echo "Installing Python dependencies..."
-python -m pip install --upgrade pip wheel
+python3 -m pip install --upgrade pip wheel
 pip install -r requirements.txt
 
 # 4. Local environment file with DATABASE_URI (loaded by the Makefile,
